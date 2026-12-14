@@ -1,4 +1,5 @@
-import { ArrowUp, ArrowUpRight, BriefcaseBusiness, GraduationCap, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, BriefcaseBusiness, GraduationCap, Mail, MapPin, Phone } from "lucide-react";
+import { CredentialCard } from "@/components/credential-card";
 import { LinkSlot } from "@/components/link-slot";
 import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
@@ -6,10 +7,11 @@ import { Sidebar } from "@/components/sidebar";
 import { Spotlight } from "@/components/spotlight";
 import { TimelineCard } from "@/components/timeline-card";
 import { TechList } from "@/components/tech-list";
-import { portfolio, sections } from "@/data/portfolio";
+import { portfolio } from "@/data/portfolio";
 
 export default function HomePage() {
-  const { about, projects, experience, skills, education, contact, links } = portfolio;
+  const { about, projects, projectsIntro, experience, skills, education, credentials, contact, links } = portfolio;
+  const phoneHref = `tel:${links.phone.replace(/\s/g, "")}`;
 
   return (
     <>
@@ -18,40 +20,44 @@ export default function HomePage() {
       <div className="portfolio-layout" id="top">
         <Sidebar />
         <main id="main-content" tabIndex={-1} className="main-content">
-          <Section {...sections[0]}>
+          <Section id="about">
             <p className="section-display">{about.heading}</p>
             <div className="bio space-y-4">
               {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </Section>
 
-          <Section {...sections[1]}>
-            <p className="section-display">Featured projects</p>
-            {projects.some((project) => project.isConcept) && (
-              <p className="section-intro">Concept entries include interface mockups and case study outlines. Repository and demo links will appear when available.</p>
+          <Section id="projects">
+            {projects.length ? (
+              <>
+                <p className="section-display">Featured projects</p>
+                <div className="grid gap-5">
+                  {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+                </div>
+              </>
+            ) : (
+              <div className="skill-group">
+                <h3 className="card-title">Work in progress</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{projectsIntro}</p>
+              </div>
             )}
-            <div className="grid gap-5">
-              {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
-            </div>
           </Section>
 
-          <Section {...sections[2]}>
+          <Section id="experience">
             <div className="grid gap-3">
               {experience.map((entry) => (
                 <TimelineCard
                   key={`${entry.title}-${entry.organization}-${entry.period}`}
                   entry={entry}
                   icon={BriefcaseBusiness}
-                  placeholderLabel="Experience placeholder"
                 />
               ))}
             </div>
           </Section>
 
-          <Section {...sections[3]}>
-            {skills.isPlaceholder && <p className="section-intro">Example skills. Replace these with tools and technologies you can discuss.</p>}
+          <Section id="skills">
             <div className="skills-grid">
-              {skills.groups.map((group) => (
+              {skills.map((group) => (
                 <div className="skill-group" key={group.category}>
                   <h3 className="mb-3 text-sm font-semibold">{group.category}</h3>
                   <TechList items={group.items} />
@@ -60,30 +66,40 @@ export default function HomePage() {
             </div>
           </Section>
 
-          <Section {...sections[4]}>
+          <Section id="education">
             <div className="grid gap-3">
               {education.map((entry) => (
                 <TimelineCard
                   key={`${entry.title}-${entry.organization}-${entry.period}`}
                   entry={entry}
                   icon={GraduationCap}
-                  placeholderLabel="Education placeholder"
                 />
               ))}
             </div>
           </Section>
 
-          <Section {...sections[5]}>
+          <Section id="credentials">
+            <div className="grid gap-3">
+              {credentials.map((group) => <CredentialCard key={group.title} group={group} />)}
+            </div>
+          </Section>
+
+          <Section id="contact">
             <div className="contact-panel">
               <p className="section-display">{contact.heading}</p>
               <p className="section-intro">{contact.description}</p>
-              <div className="flex flex-wrap gap-x-5 gap-y-2">
-                <LinkSlot href={links.email ? `mailto:${links.email}` : null}>
-                  <Mail size={17} aria-hidden="true" /> Email
+              <address className="grid justify-items-start gap-2 not-italic">
+                <p className="flex items-start gap-2 text-sm text-muted">
+                  <MapPin size={16} className="mt-0.5 shrink-0" aria-hidden="true" /> {contact.address}
+                </p>
+                <LinkSlot href={`mailto:${links.email}`}>
+                  <Mail size={17} className="shrink-0" aria-hidden="true" /> {links.email}
+                </LinkSlot>
+                <LinkSlot href={phoneHref}>
+                  <Phone size={16} className="shrink-0" aria-hidden="true" /> {links.phone}
                 </LinkSlot>
                 <LinkSlot href={links.linkedin}>LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></LinkSlot>
-              </div>
-              {(!links.email || !links.linkedin) && <p className="mt-2 text-xs text-muted">Contact details are pending.</p>}
+              </address>
             </div>
           </Section>
 

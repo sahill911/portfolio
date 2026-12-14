@@ -21,20 +21,21 @@ Start in [src/data/portfolio.ts](src/data/portfolio.ts). Edit the values in the 
 | To update | Edit |
 | --- | --- |
 | Name, role, and bio | `name`, `role`, and `about` |
-| GitHub, LinkedIn, and résumé | `links.github`, `links.linkedin`, and `links.resume`. Put a local résumé PDF at `public/resume.pdf` and use `"/resume.pdf"`, or use a public URL. |
-| Contact email | `links.email`. Use an email address such as `"you@example.com"`. The page adds the protocol. |
-| Project entries | `projects`. Replace the concept title, summary, stack, case study, and links with verified details. Set `isConcept` to `false` for completed work. |
+| GitHub, LinkedIn, and résumé | `links.github`, `links.linkedin`, and `links.resume`. Use a public URL for the optional résumé link. |
+| Contact details | `links.email`, `links.phone`, and `contact.address`. Use an email address and an international phone number. The page creates the email and phone links. |
+| Project entries | Add entries to `projects` as they’re ready. Each entry can include a screenshot, GitHub and demo links, and a case study. Use `null` for those fields when unavailable. Set `isConcept` to `false` for completed work. |
 | Project screenshots | Add an image to `public/projects/` and set `image.src` to its URL path, such as `"/projects/taskboard.webp"`. Update the alt text and use a 2:1 crop, ideally 960 × 480 pixels or larger. |
-| Experience and education | `experience` and `education`. Set `isPlaceholder` to `false` after replacing the sample details. |
-| Skills | `skills.groups`. Set `skills.isPlaceholder` to `false` after updating the example list. |
+| Experience and education | `experience` and `education`. Each entry includes a title, organization, dates, and highlights. |
+| Skills and languages | `skills`. Edit the items in each group. |
+| Certifications, publication, and activities | `credentials`. Update the entries and their supporting links. |
 | Search and social metadata | `description` and optionally `siteUrl`. On Vercel, the production project URL is used when `siteUrl` is empty and system environment variables are available. Set your own HTTPS URL when you use a custom domain. |
 
-A `null` profile or project URL displays a pending label instead of a broken link. The three initial images are interface mockups for concept entries.
+When `projects` is empty, the Projects section displays `projectsIntro`. It switches to project cards when you add your first entry.
 
 ## 3. Follow the code in VS Code
 
 - `src/app/layout.tsx` defines the shared document, font, and metadata.
-- `src/app/page.tsx` imports the content and lays out the six sections.
+- `src/app/page.tsx` imports the content and lays out the portfolio sections.
 - `src/components/` contains the sidebar, navigation, cards, technology tags, and link rendering. The navigation and spotlight run in the browser. Case studies use native HTML disclosure controls.
 - `src/app/globals.css` sets the theme, responsive layout, focus styling, and reduced-motion rules. Tailwind utilities handle local spacing and alignment.
 - `src/app/opengraph-image.tsx` renders a social preview using the same name and role as the page.

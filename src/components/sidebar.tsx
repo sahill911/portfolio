@@ -15,14 +15,17 @@ export function Sidebar() {
       </div>
       <SectionNav items={sections} />
       <div className="sidebar-links">
-        <LinkSlot href={links.resume} className="resume-link">
-          <FileText size={17} aria-hidden="true" /> Résumé <ArrowUpRight size={15} aria-hidden="true" />
-        </LinkSlot>
+        {links.resume && (
+          <LinkSlot href={links.resume} className="resume-link">
+            <FileText size={17} aria-hidden="true" /> Résumé <ArrowUpRight size={15} aria-hidden="true" />
+          </LinkSlot>
+        )}
         <ul className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Social profiles">
-          <li><LinkSlot href={links.github}>GitHub <ArrowUpRight size={14} aria-hidden="true" /></LinkSlot></li>
+          {links.github && (
+            <li><LinkSlot href={links.github}>GitHub <ArrowUpRight size={14} aria-hidden="true" /></LinkSlot></li>
+          )}
           <li><LinkSlot href={links.linkedin}>LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></LinkSlot></li>
         </ul>
-        {(!links.github || !links.linkedin || !links.resume) && <p className="text-xs text-muted">Some profile links are pending.</p>}
       </div>
     </header>
   );
